@@ -1,0 +1,20 @@
+services:
+  versta:
+    build: .
+    image: versta:latest
+    ports:
+      - "8080:80"
+    environment:
+      PUBLIC_URL: "http://localhost:8080"
+      DEMO_MODE: "1"            # 0 — без демо-данных и без пароля по умолчанию
+      ADMIN_PASSWORD: ""        # пусто + DEMO_MODE=1 → admin / demo12345
+      # ADMIN_SECRET: "длинная-случайная-строка"
+      # TELEGRAM_BOT_TOKEN: ""
+      # TELEGRAM_CHAT_ID: ""
+      # NEXT_PUBLIC_TILES: ""   # свой тайл-сервер карты, по умолчанию OpenStreetMap (только при сборке)
+    volumes:
+      - versta-data:/data
+    restart: unless-stopped
+
+volumes:
+  versta-data:
